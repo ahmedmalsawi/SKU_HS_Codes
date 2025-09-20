@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Product Template FORM -->
+  <record id="view_product_template_form_inherit_extra_codes" model="ir.ui.view">
+    <field name="name">product.template.form.inherit.extra.codes</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Extra Codes">
+          <field name="x_sku"/>
+          <field name="x_sh_code"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Product Variant FORM -->
+  <record id="view_product_product_form_inherit_extra_codes" model="ir.ui.view">
+    <field name="name">product.product.form.inherit.extra.codes</field>
+    <field name="model">product.product</field>
+    <field name="inherit_id" ref="product.product_normal_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Extra Codes">
+          <field name="x_sku"/>
+          <field name="x_sh_code"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+<!-- Product Template LIST: أضف بعد Internal Reference -->
+<record id="view_product_template_list_inherit_extra_codes" model="ir.ui.view">
+  <field name="name">product.template.list.inherit.extra.codes</field>
+  <field name="model">product.template</field>
+  <!-- لو مركّب عندك باسم مختلف، استبدل السطر التالي بالـ External ID الفعلي من Edit View: List -->
+  <field name="inherit_id" ref="product.product_template_tree_view"/>
+  <field name="arch" type="xml">
+    <!-- عندك default_code موجود؛ هنضيف بعده -->
+    <xpath expr="//list/field[@name='default_code']" position="after">
+      <field name="x_sku" optional="show" string="SKU"/>
+      <field name="x_sh_code" optional="show" string="SH/HS Code"/>
+    </xpath>
+  </field>
+</record>
+
+</odoo>
